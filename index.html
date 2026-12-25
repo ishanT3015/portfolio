@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ishan, independent developer in Mumbai</title>
+<meta name="description" content="Ishan is an independent developer based in Mumbai. I design and build websites, mobile apps and browser games, from first idea to launch.">
+<link rel="canonical" href="https://ishandabhi.vercel.app/">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ishandabhi.vercel.app/">
+<meta property="og:title" content="Ishan, independent developer in Mumbai">
+<meta property="og:description" content="I design and build websites, mobile apps and browser games, from first idea to launch.">
+<meta property="og:image" content="https://ishandabhi.vercel.app/media/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#000;--grey:#737373;--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:28px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Geist,system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd{margin:0}img{display:block;max-width:100%}a{color:inherit}
+a:focus-visible{outline:2px solid #000;outline-offset:4px;border-radius:4px}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:max(16px,3.2vw)}
+.say{font-size:clamp(30px,4.6vw,54px);line-height:1.08;font-weight:500;letter-spacing:-.045em;text-wrap:balance}.say span{color:var(--grey)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding-inline:20px;border-radius:99px;background:#000;color:#fff;font-weight:500;text-decoration:none;transition:background .2s,scale .2s}.btn:hover{background:#333}.btn:active{scale:.97}
+.txt{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-color:#c9c9c9;text-underline-offset:5px;transition:text-decoration-color .2s}.txt:hover{text-decoration-color:#000}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;height:76px}
+header a{text-decoration:none;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+header nav{display:flex;gap:24px}header nav a{color:var(--grey);transition:color .2s}header nav a:hover{color:#000}
+.intro{padding-block:clamp(28px,6vw,72px) clamp(36px,5.6vw,68px)}.intro h1{max-width:21em}
+</style>
+<header class="wrap"><a href="#top" id="top">Ishan</a><nav><a href="#work">Work</a><a href="#contact">Contact</a></nav></header>
+
+<main id="home">
+<section class="wrap intro"><h1 class="say">I'm Ishan, an independent developer based in Mumbai. <span>I design and build websites, mobile apps and browser games, from first idea to launch.</span></h1></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,48px) clamp(14px,1.8vw,22px)}.wide{grid-column:1/-1}
+.tile{display:block;text-decoration:none}.tile p{display:flex;justify-content:space-between;gap:16px;padding-top:13px;font-weight:500}.tile p span{color:var(--grey);font-weight:400}
+.shot{position:relative;overflow:hidden;border-radius:clamp(14px,1.8vw,22px);aspect-ratio:1/.94;background:var(--b,#f4f4f4);container-type:inline-size;isolation:isolate}
+.wide .shot,.page .shot.top{aspect-ratio:2/1.1}
+.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.win,.ph{position:absolute;transition:translate .7s var(--ease)}
+.win{left:var(--x);top:var(--y);width:var(--w);border-radius:clamp(7px,1.1cqw,13px);overflow:hidden;background:#fff;box-shadow:0 0 0 1px #0000000f,0 2px 5px #0000000a,0 30px 60px -16px #0000002e}
+.win::before{content:"";display:block;height:clamp(16px,2.9cqw,32px);background:radial-gradient(circle closest-side,#d9d9d9 92%,#0000) 0 50%/clamp(5px,.9cqw,10px) clamp(5px,.9cqw,10px) no-repeat,radial-gradient(circle closest-side,#d9d9d9 92%,#0000) clamp(8px,1.5cqw,17px) 50%/clamp(5px,.9cqw,10px) clamp(5px,.9cqw,10px) no-repeat,radial-gradient(circle closest-side,#d9d9d9 92%,#0000) clamp(16px,3cqw,34px) 50%/clamp(5px,.9cqw,10px) clamp(5px,.9cqw,10px) no-repeat;background-origin:content-box;padding-left:clamp(8px,1.3cqw,15px);border-bottom:1px solid #0000000d}
+.win img,.win video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.ph{left:var(--x);top:var(--y);width:var(--w);aspect-ratio:418/888;border-radius:16.5%/7.77%;background:#000;box-shadow:inset 0 0 0 1px #ffffff40,0 0 0 1px #0000001a,0 30px 60px -16px #00000047}
+.ph img,.ph video{position:absolute;inset:.95% 2%;width:96%;height:98.1%;object-fit:cover;object-position:top;border-radius:14.9%/6.95%}
+@media (hover:hover){.tile:hover .win,.tile:hover .ph{translate:0 -1.6%}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.wide .shot,.page .shot.top{aspect-ratio:1/.94}.win,.ph{left:var(--mx,var(--x));top:var(--my,var(--y));width:var(--mw,var(--w))}}
+</style>
+<section class="wrap" id="work"><div class="grid" id="grid"></div></section>
+
+<style>.end{padding-block:clamp(88px,14vw,176px) 28px}.end .say{max-width:17em}.end .btn{margin-top:28px}footer{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(88px,14vw,176px);color:var(--grey)}</style>
+<section class="wrap end" id="contact"><h2 class="say">Have something to build? <span>Send me the idea in a line or two.</span></h2><a class="btn" href="https://github.com/ishanT3015">Find me on GitHub</a><footer><span>Ishan</span><span>Mumbai, India</span></footer></section>
+</main>
+
+<style>
+.page .head{padding-block:clamp(12px,2.4vw,28px) clamp(26px,4vw,44px)}.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:clamp(12px,2.6vw,30px);color:var(--grey);text-decoration:none;transition:color .2s}.back:hover{color:#000}.back svg{width:16px;height:16px;margin-left:-3px}
+.page h1{outline:0}.info{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);padding-block:clamp(26px,3.6vw,44px) clamp(40px,6vw,76px)}.info p{font-size:18px;max-width:34em;text-wrap:pretty}
+.info .go{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px}.info dl{display:grid;gap:2px;align-content:start}.info dt{color:var(--grey)}.info dd+dt{margin-top:12px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}.more .shot.big{grid-column:1/-1;aspect-ratio:2/1.25}
+.next{display:block;padding-block:clamp(64px,10vw,128px) clamp(56px,8vw,96px);text-decoration:none}.next .say span{transition:color .25s}.next:hover .say span{color:#000}
+@media (max-width:640px){.info,.more{grid-template-columns:minmax(0,1fr)}.more .shot.big{aspect-ratio:1/.94}}
+::view-transition-group(shot){animation-duration:.6s;animation-timing-function:cubic-bezier(.32,.72,0,1);border-radius:22px;overflow:clip}
+::view-transition-old(shot),::view-transition-new(shot){width:100%;height:100%;object-fit:cover;object-position:50% 0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+</style>
+<main id="page" class="page" hidden></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const pic=(f,a)=>f.endsWith('*')?`<video muted loop playsinline preload="none" poster="media/${f.slice(0,-1)}.webp" src="media/${f.slice(0,-1)}.mp4" aria-label="${a}"></video>`:`<img src="media/${f}.webp" alt="${a}">`;
+const at=(x,y,w,m=[])=>`--x:${x}%;--y:${y}%;--w:${w}%`+(m.length?`;--mx:${m[0]}%;--my:${m[1]}%;--mw:${m[2]}%`:'');
+const win=(f,x,y,w,a='',m)=>`<div class="win" style="${at(x,y,w,m)}">${pic(f,a)}</div>`;
+const ph=(f,x,y,w,a='',m)=>`<div class="ph" style="${at(x,y,w,m)}">${pic(f,a)}</div>`;
+const full=(f,a='')=>`<div class="full"><img src="media/${f}.webp" alt="${a}"></div>`;
+const shot=(b,art,c='')=>`<figure class="shot ${c}" style="--b:${b}">${art}</figure>`;
+const P=[
+{id:'sesame-jaggery',name:'Sesame &amp; Jaggery',type:'Website',wide:1,b:'#ebe6de',
+ art:win('sesame*',6.2,9.6,67,'The shop in use: picking a pack size, adding laddus and opening the cart',[8,12,132])+ph('sesame-m1',77.6,17.4,16.2,'The shop on a phone',[56,40,36]),
+ line:'An online shop for a home kitchen in Virar.',text:'Customers pick a pack size, add food to the cart, use a promo code and order, with free delivery worked out for them. There is a customer login and an admin panel behind it.',by:'HTML, CSS, JavaScript, Supabase',
+ go:[['Visit the site','https://www.sesamejaggery.xyz/']],
+ more:[shot('#ebe6de',win('sesame-food',8,14,130,'Food with prices and pack sizes')),shot('#ebe6de',ph('sesame-m1',13,13,34,'Home page on a phone')+ph('sesame-m2',53,24,34,'Food list on a phone')),shot('#ebe6de',win('sesame-cart',10,7.6,80,'Cart with two items, a discount and a total',[-98,11,190]),'big')]},
+{id:'social-media-hub',name:'Social Media Hub',type:'Web app',b:'#e6f0fb',
+ art:win('hub',11,17,130,'Dashboard home with a list of accounts'),
+ top:win('hub',14,6.6,72,'Dashboard home with a list of accounts',[11,17,130]),
+ line:'One dashboard for every social account a team runs.',text:'It cuts long talks into short clips with subtitles, sends them for approval on a phone and schedules the posts. This is a demo build with placeholder brands.',by:'Python, FastAPI, FFmpeg',go:[],
+ more:[shot('#e6f0fb',win('hub-cal',10,7.6,80,'Posting calendar',[8,12,132]),'big')]},
+{id:'velune',name:'Velune',type:'Web app',b:'#efede8',
+ art:ph('velune1*',13,14,35,'Typing an idea and watching the video being made')+ph('velune-play',52,26,35,'The finished clip'),
+ top:ph('velune-type',12,21,22,'Typing an idea',[-22,25,38])+ph('velune1*',38,9,24,'An idea turning into a video',[28,13,44])+ph('velune-play',66,21,22,'The finished clip',[84,25,38]),
+ line:'Type an idea, get a video.',text:'A text-to-video site designed for phones first. You write a line, pick a length and watch it being made. It runs on sample clips for now.',by:'Next.js, React',
+ go:[['Try the demo','https://velune-bay.vercel.app/'],['View code','https://github.com/ishanT3015/velune']],
+ more:[shot('#efede8',ph('velune-make',28,12,44,'Video in progress')),shot('#efede8',ph('velune-play',28,-13,44,'Finished clip with save, share and redo'))]},
+{id:'naam-jap',name:'Naam Jap',type:'Android app',b:'#e8e7f0',
+ art:ph('naam-count*',28,13,44,'Counter with a 3D wooden mala'),
+ top:ph('naam-home',12,21,22,'Home screen',[-22,25,38])+ph('naam-count*',38,9,24,'Counting on a 3D wooden mala',[28,13,44])+ph('naam-hist',66,21,22,'History and streaks',[84,25,38]),
+ line:'A mantra chanting app with 1,000+ downloads.',text:'It speaks your chosen naam through the day, over whatever app is open, and gives you a 3D mala to count on. Built and launched as part of a team.',by:'JavaScript, WebGL, Java, Capacitor',
+ go:[['Get it on Google Play','https://play.google.com/store/apps/details?id=com.naamjaap.app'],['View code','https://github.com/ishanT3015/naam-jap-reminder']],
+ more:[shot('#e8e7f0',ph('naam-splash',13,13,34,'Opening screen')+ph('naam-pop',53,24,34,'A reminder popping up')),shot('#e8e7f0',ph('naam-styles',13,13,34,'Counter styles')+ph('naam-voice',53,24,34,'Adding your own voice'))]},
+{id:'worldview',name:'Worldview',type:'Web app',b:'#050507',
+ art:full('globe','A 3D globe covered in flight markers'),tb:'#ebecf0',top:win('world',14,6.6,72,'The globe with its control panels',[-28,13,150]),
+ line:'A 3D globe for live world data.',text:'Flights, satellites, weather and earthquakes sit in layers you switch on and off. The flights in these pictures are simulated.',by:'React, MapLibre',
+ go:[['View code','https://github.com/ishanT3015/Worldview']],
+ more:[shot('#050507',full('globe-nvg','Night vision view')),shot('#050507',full('globe-flir','Heat camera view'))]},
+{id:'after-the-rain',name:'After the Rain',type:'Browser game',wide:1,b:'#20303c',
+ art:full('rain','A Japanese street after rain, with a shop and a fox'),
+ line:'A Japanese seaside town you can walk through.',text:'It runs in the browser with nothing to install. Climb to the shrine, watch the train come in or follow the pier out to sea. Best on a computer, and it takes a little while to load.',by:'Three.js, WebGL',
+ go:[['Play in the browser','https://after-the-rain-delta.vercel.app/'],['View code','https://github.com/ishanT3015/after-the-rain']],
+ more:[shot('#5b8fc4',full('rain-sea','The beach and pier'),'big')]}];
+
+$('#grid').innerHTML=P.map(p=>`<a class="tile${p.wide?' wide':''}" href="#${p.id}" data-p="${p.id}">${shot(p.b,p.art)}<p>${p.name}<span>${p.type}</span></p></a>`).join('');
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()},{rootMargin:'80px'});
+const watch=el=>{if(!calm)el.querySelectorAll('video').forEach(v=>seen.observe(v))};
+watch($('#grid'));
+const home=$('#home'),page=$('#page'),tile=id=>$(`[data-p="${id}"] .shot`);
+let open=null,y=0;
+const jump=t=>scrollTo({top:t,behavior:'instant'});
+function draw(p){
+  const n=P[(P.indexOf(p)+1)%P.length];
+  page.innerHTML=`<div class="wrap"><div class="head"><a class="back" href="#work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>All work</a><h1 class="say" tabindex="-1">${p.name}. <span>${p.line}</span></h1></div>
+${shot(p.tb||p.b,p.top||p.art,'top')}
+<div class="info"><div><p>${p.text}</p>${p.go.length?`<div class="go">${p.go.map(([t,u],i)=>`<a class="${i?'txt':'btn'}" href="${u}">${t}</a>`).join('')}</div>`:''}</div><dl><dt>Type</dt><dd>${p.type}</dd><dt>Built with</dt><dd>${p.by}</dd></dl></div>
+<div class="more">${p.more.join('')}</div><a class="next" href="#${n.id}"><p class="say">Next: <span>${n.name}</span></p></a></div>`;
+  const old=tile(p.id).querySelectorAll('video');page.querySelectorAll('.top video').forEach((v,i)=>{if(old[i]?.currentTime){v.preload='auto';v.currentTime=old[i].currentTime}});
+  watch(page);
+}
+function swap(from,change,to){
+  if(!document.startViewTransition||calm||!from){change();return}
+  from.style.viewTransitionName='shot';let b;
+  const t=document.startViewTransition(()=>{from.style.viewTransitionName='';change();b=to();if(b)b.style.viewTransitionName='shot'});
+  t.finished.finally(()=>{if(b)b.style.viewTransitionName=''});t.ready.catch(()=>{});
+}
+function route(first){
+  const id=location.hash.slice(1),p=P.find(x=>x.id===id);
+  if(p){
+    const was=open;if(!was)y=scrollY;
+    const show=()=>{draw(p);home.hidden=true;page.hidden=false;jump(0);open=p.id;if(first!==true)page.querySelector('h1').focus({preventScroll:true})};
+    swap(first===true||was?null:tile(id),show,()=>page.querySelector('.top'));
+  }else if(open){
+    const was=open,back=()=>{page.hidden=true;home.hidden=false;open=null;id==='contact'?$('#contact').scrollIntoView({behavior:'instant'}):jump(id==='top'?0:y);if(id!=='contact')$(`[data-p="${was}"]`).focus({preventScroll:true})};
+    swap(id==='contact'||id==='top'?null:page.querySelector('.top'),back,()=>tile(was));
+  }
+}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open)location.hash='work'});
+route(true);
+}
+</script>
+</body></html>
