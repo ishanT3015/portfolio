@@ -3,7 +3,7 @@
 <title>Ishan, independent developer</title>
 <meta name="description" content="Ishan is an independent developer. I design and build websites, mobile apps and browser games, from first idea to launch.">
 <link rel="canonical" href="https://ishandabhi.vercel.app/">
-<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png?2"><link rel="apple-touch-icon" href="icon.png?2">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ishandabhi.vercel.app/">
 <meta property="og:title" content="Ishan, independent developer">
 <meta property="og:description" content="I design and build websites, mobile apps and browser games, from first idea to launch.">
@@ -16,11 +16,11 @@
 @font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--ink:#000;--grey:#737373;--ease:cubic-bezier(.32,.72,0,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:28px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Geist,system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,figure,dl,dd{margin:0}img{display:block;max-width:100%}a{color:inherit}
 a:focus-visible{outline:2px solid #000;outline-offset:4px;border-radius:4px}
-.wrap{max-width:1160px;margin-inline:auto;padding-inline:max(16px,3.2vw)}
+:root{--pad:max(16px,3.2vw)}.wrap{max-width:calc(1188px + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}
 .say{font-size:clamp(30px,4.6vw,54px);line-height:1.08;font-weight:500;letter-spacing:-.045em;text-wrap:balance}.say span{color:var(--grey)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding-inline:20px;border-radius:99px;background:#000;color:#fff;font-weight:500;text-decoration:none;transition:background .2s,scale .2s}.btn:hover{background:#333}.btn:active{scale:.97}
 .txt{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-color:#c9c9c9;text-underline-offset:5px;transition:text-decoration-color .2s}.txt:hover{text-decoration-color:#000}
@@ -29,16 +29,29 @@ a:focus-visible{outline:2px solid #000;outline-offset:4px;border-radius:4px}
 </style></head><body>
 
 <style>
-header{display:flex;align-items:center;justify-content:space-between;height:76px}
-header a{text-decoration:none;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
-header nav{display:flex;gap:24px}header nav a{color:var(--grey);transition:color .2s}header nav a:hover{color:#000}
+header{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s,margin .35s var(--ease)}
+header.on{margin-bottom:16px;background:#ffffffd9;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 #0000000f}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:80px;transition:height .35s var(--ease)}header.on .wrap{height:64px}
+header a{text-decoration:none}
+.me{justify-self:start;display:inline-flex;align-items:center;gap:11px;min-height:44px;font-weight:600;font-size:17px;letter-spacing:-.03em}.me svg{width:33px;height:auto;display:block;overflow:visible}
+.me svg .d{transform-box:fill-box;transform-origin:50% 50%;transition:rotate .6s var(--ease)}.me:hover svg .d{rotate:270deg}
+.seg{position:relative;display:flex;padding:4px;border-radius:99px;background:#f1f1f2;box-shadow:inset 0 1px 2px #00000012}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:0;width:var(--sw,0);translate:var(--sx,0) 0;border-radius:99px;background:#fff;box-shadow:0 1px 3px #0000001f,0 0 0 .5px #0000000d;transition:translate .45s cubic-bezier(.3,1.2,.5,1),width .45s cubic-bezier(.3,1.2,.5,1)}
+.seg a{position:relative;display:inline-flex;align-items:center;min-height:36px;padding-inline:17px;border-radius:99px;font-size:15px;font-weight:500;color:var(--grey);transition:color .25s}.seg a:hover,.seg a[aria-current]{color:#000}
+.seg a::after{content:"";position:absolute;inset:-5px 0}
+header .btn{justify-self:end;min-height:44px;padding-inline:19px;font-size:15px}
+@media(max-width:720px){header .wrap{grid-template-columns:1fr auto;height:66px}header.on .wrap{height:58px}header.on{margin-bottom:8px}header .btn{display:none}.seg a{padding-inline:12px;font-size:14px}.me svg{width:29px}.me{gap:9px}}
+@media(max-width:350px){.me span{display:none}}
 .intro{padding-block:clamp(28px,6vw,72px) clamp(36px,5.6vw,68px)}.intro h1{max-width:21em}
 </style>
-<header class="wrap"><a href="#top" id="top">Ishan</a><nav><a href="#work">Work</a><a href="#contact">Contact</a></nav></header>
+<div id="top"></div>
+<header id="bar"><div class="wrap"><a class="me" href="#top" aria-label="Ishan, back to top"><svg viewBox="0 0 33 21" aria-hidden="true"><rect width="33" height="21" rx="5.500"/><rect x="3.500" y="4" width="17" height="13" rx="2.500" fill="#fff"/><g class="d"><circle cx="26.300" cy="10.500" r="3.600" fill="#fff"/><path d="M26.300 7.900v2.300" stroke="#000" stroke-width="1.300" stroke-linecap="round"/></g></svg><span>Ishan</span></a>
+<nav class="seg" aria-label="Page"><a href="#top">Showcase</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="https://t.me/Ishan3015">Message me</a></div></header>
 
 <main id="home" style="overflow-x:clip">
 <style>
-.hero h1{max-width:19em;margin:clamp(4px,1.6svh,20px) auto 0;text-align:center;font-size:clamp(26px,min(3.2vw,5.2svh),44px);line-height:1.12}
+.hero h1{max-width:19em;margin:clamp(10px,2.4svh,30px) auto 0;text-align:center;font-size:clamp(26px,min(3.2vw,5.2svh),44px);line-height:1.12}
 #stage{--u:min(6.1vw,9.4svh,84px);--rx:13.6;--ry:5.6;--q:1;position:relative;width:calc(var(--u)*16.65);height:calc(var(--u)*6.75);margin:calc(var(--u)*.72) auto 0;left:50%;translate:-50%;margin-inline:0;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #stage>*{position:absolute}
 .con{left:0;top:0;width:calc(var(--u)*12.5);height:calc(var(--u)*6.9);max-width:none;pointer-events:none}.back{z-index:1}.front{z-index:3;clip-path:inset(9.17% 0 0 0)}
@@ -197,6 +210,18 @@ function route(first){
     const was=open,back=()=>{page.hidden=true;home.hidden=false;open=null;id==='contact'?$('#contact').scrollIntoView({behavior:'instant'}):jump(id==='top'?0:y);if(id!=='contact')$(`[data-p="${was}"]`).focus({preventScroll:true})};
     swap(id==='contact'||id==='top'?null:page.querySelector('.top'),back,()=>hero(was)||tile(was));
   }
+}
+// The header switch follows the part of the page you are in
+{
+  const bar=$('#bar'),seg=bar.querySelector('.seg'),A=[...seg.children];let cur=-1;
+  const mark=()=>{
+    bar.classList.toggle('on',scrollY>10);const near=(q,k)=>$(q).getBoundingClientRect().top<innerHeight*k,end=scrollY+innerHeight>document.documentElement.scrollHeight-40;
+    const i=open?1:near('#contact',.62)||(end&&scrollY>200)?2:near('#work',.5)?1:0,a=A[i];
+    if(i!==cur){cur=i;A.forEach((x,k)=>k===i?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))}
+    seg.style.setProperty('--sx',a.offsetLeft+'px');seg.style.setProperty('--sw',a.offsetWidth+'px');
+  };
+  let q=0;const soon=()=>q||(q=requestAnimationFrame(()=>{q=0;mark()}));
+  addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);addEventListener('hashchange',()=>setTimeout(soon,80));document.fonts.ready.then(soon);new ResizeObserver(soon).observe(document.body);soon();
 }
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open)location.hash='work'});
