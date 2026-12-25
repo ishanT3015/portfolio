@@ -51,6 +51,14 @@ Promise.all(m.map((p,i)=>{l[i].setAttribute('mask','url(#'+p.parentNode.id+')');
 <nav class="seg" aria-label="Page"><a href="#top">Showcase</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="https://t.me/Ishan3015">Message me</a></div></header>
 
+<style>
+/* the cable that follows the scroll, and the socket it ends in */
+#wire,#jack,.port{display:none}.wired #home{position:relative}.wired .hero{position:relative;z-index:2}.wired #work,.wired .many,.wired .end{position:relative;z-index:1}
+.wired #wire,.wired #jack{display:block;position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;will-change:transform}#jack{width:0;height:0}
+#jack svg{position:absolute;left:-20px;top:-20px;width:40px;height:130px;transform-origin:20px 20px;rotate:var(--r,0deg);overflow:visible}#jack .shade{translate:6px 10px;opacity:.2;filter:blur(5px)}
+.deal{position:relative}.wired .port{display:block;position:absolute;left:75px;top:-8px;width:80px;height:46px;overflow:visible;pointer-events:none}
+.port .led{fill:#34343a;transition:fill .15s}.port .glow{fill:#2bd46a;opacity:0;transition:opacity .25s}.live .port .led{fill:#2bd46a}.live .port .glow{opacity:.2}
+</style>
 <main id="home" style="overflow-x:clip">
 <style>
 .hero h1{max-width:19em;margin:clamp(10px,2.4svh,30px) auto 0;text-align:center;font-size:clamp(26px,min(3.2vw,5.2svh),44px);line-height:1.12}
@@ -143,7 +151,7 @@ Promise.all(m.map((p,i)=>{l[i].setAttribute('mask','url(#'+p.parentNode.id+')');
 .clear{font:inherit;color:var(--dim);background:none;border:0;padding:0 2px;min-height:44px;cursor:pointer;visibility:hidden;opacity:0;transition:opacity .25s,color .2s}.clear:hover{color:var(--fg)}.inked .clear{visibility:visible;opacity:1}
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;color:var(--grey)}footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;transition:color .2s}footer a:hover{color:#000}
 @media(max-width:640px){.deal{grid-template-columns:minmax(0,1fr)}.reach{margin-top:20px}.pad{height:138px;margin-top:26px}#yours .pad{margin-top:4px}}</style>
-<section class="wrap end" id="contact"><div class="deal off" id="deal"><h2 class="say">Have something to build? <span>Send me the idea in a line or two.</span></h2>
+<section class="wrap end" id="contact"><div class="deal off" id="deal"><svg class="port" viewBox="0 0 80 46" aria-hidden="true"><defs><linearGradient id="pm"><stop stop-color="#5f5f64"/><stop offset=".16" stop-color="#e9e9ec"/><stop offset=".3" stop-color="#fff"/><stop offset=".46" stop-color="#a5a5ac"/><stop offset=".7" stop-color="#d9d9de"/><stop offset=".86" stop-color="#8a8a90"/><stop offset="1" stop-color="#58585d"/></linearGradient></defs><rect width="42" height="10" rx="3" fill="url(#pm)"/><path d="M0 5h42v1H0z" fill="#0004"/><circle class="glow" cx="65" cy="28" r="9"/><circle class="led" cx="65" cy="28" r="3.6"/></svg><h2 class="say">Have something to build? <span>Send me the idea in a line or two.</span></h2>
 <div class="reach"><a class="btn" href="https://t.me/Ishan3015">Message me on Telegram</a><div><a class="txt" href="mailto:ishandabhi631@gmail.com?subject=Project%20idea">ishandabhi631@gmail.com</a><a class="txt" href="https://github.com/ishanT3015">GitHub</a></div></div>
 <div><div class="pad" id="mine"><svg viewBox="-139 -779 1934 854" aria-hidden="true"><defs><mask id="zI" maskUnits="userSpaceOnUse" x="-139" y="-779" width="1934" height="854"><path pathLength="1" stroke-width="79" d="M457 -307C452 -306 436 -294 428 -301 421 -307 413 -321 413 -347 413 -373 417 -417 428 -457 439 -496 458 -546 480 -586 501 -625 530 -670 557 -695 584 -721 620 -737 641 -738 662 -738 676 -722 682 -699 689 -676 689 -643 678 -598 668 -554 644 -478 622 -431 599 -384 573 -351 544 -315 515 -278 491 -249 448 -212 405 -174 343 -125 286 -89 230 -54 160 -20 106 1 52 22 -3 36 -36 38 -69 41 -84 27 -94 14 -104 1 -104 -18 -96 -38 -89 -57 -78 -81 -49 -102 -19 -124 31 -150 80 -167 130 -183 196 -195 248 -201 299 -208 347 -208 390 -207 433 -205 477 -200 506 -192 534 -185 550 -172 560 -160 569 -148 572 -135 562 -121 552 -108 510 -86 499 -79"/></mask><mask id="zs" maskUnits="userSpaceOnUse" x="-139" y="-779" width="1934" height="854"><path pathLength="1" stroke-width="57" d="M570 -69C581 -77 613 -101 635 -121 656 -142 684 -174 699 -192 714 -210 722 -224 722 -230 722 -236 710 -233 699 -227 688 -221 664 -206 654 -192 644 -179 637 -161 638 -147 640 -133 650 -123 660 -109 671 -95 694 -80 702 -63 709 -47 711 -26 706 -12 700 3 683 16 667 23 651 30 625 31 609 28 593 26 573 17 570 7 567 -2 579 -21 589 -31 600 -42 618 -49 635 -54 651 -60 678 -62 686 -63"/></mask><mask id="zh" maskUnits="userSpaceOnUse" x="-139" y="-779" width="1934" height="854"><path pathLength="1" stroke-width="66" d="M873 -179C887 -192 926 -224 957 -257 988 -290 1033 -344 1060 -379 1088 -415 1110 -449 1122 -470 1134 -491 1135 -500 1131 -506 1127 -511 1117 -516 1099 -502 1080 -487 1049 -455 1021 -418 993 -381 963 -334 931 -283 899 -231 859 -161 828 -109 797 -56 755 18 748 33 742 48 767 3 789 -18 811 -40 851 -73 880 -96 909 -118 943 -142 963 -154 984 -165 999 -169 1002 -163 1005 -156 995 -134 983 -115 971 -96 944 -68 931 -51 919 -33 908 -21 908 -12 908 -3 917 5 931 5 946 5 969 1 996 -12 1022 -25 1076 -62 1092 -72"/></mask><mask id="za" maskUnits="userSpaceOnUse" x="-139" y="-779" width="1934" height="854"><path pathLength="1" stroke-width="66" d="M1273 -124C1279 -131 1303 -156 1308 -167 1313 -178 1309 -186 1302 -190 1296 -193 1285 -195 1266 -188 1247 -182 1215 -170 1189 -154 1163 -137 1129 -110 1112 -89 1094 -69 1084 -46 1083 -31 1082 -17 1092 -4 1105 -3 1119 -2 1143 -14 1163 -25 1184 -36 1212 -59 1228 -70 1244 -81 1260 -92 1260 -89 1260 -86 1236 -64 1228 -51 1219 -37 1209 -19 1210 -9 1211 -0 1218 6 1234 5 1250 3 1274 -3 1305 -18 1336 -34 1402 -77 1421 -89"/></mask><mask id="zn" maskUnits="userSpaceOnUse" x="-139" y="-779" width="1934" height="854"><path pathLength="1" stroke-width="66" d="M1402 -83C1414 -92 1452 -127 1473 -141 1493 -154 1518 -166 1524 -163 1531 -159 1523 -143 1511 -121 1500 -100 1470 -54 1453 -31 1437 -9 1409 14 1412 14 1415 14 1448 -11 1473 -31 1498 -52 1535 -90 1563 -109 1591 -127 1628 -141 1640 -141 1652 -141 1644 -125 1634 -109 1624 -92 1594 -61 1582 -44 1570 -27 1561 -14 1563 -5 1565 3 1578 7 1595 5 1612 3 1636 -2 1666 -18 1696 -34 1758 -80 1777 -92"/></mask></defs><path d="M-119 -1Q-119 -53 -40 -106Q40 -159 156 -192Q273 -224 381 -224Q408 -224 440 -221Q660 -427 660 -646Q660 -705 621 -705Q597 -705 566 -680Q535 -656 506 -616Q478 -576 458 -517Q439 -458 439 -392Q439 -327 457 -316Q462 -313 462 -309Q454 -292 440 -292Q425 -292 416 -300Q408 -309 408 -325Q408 -413 434 -496Q459 -580 496 -636Q533 -691 574 -725Q615 -759 647 -759Q701 -759 701 -674Q701 -429 471 -217Q578 -198 578 -142Q578 -122 552 -100Q527 -79 512 -78Q496 -77 495 -81Q495 -84 506 -91Q548 -117 548 -135Q548 -176 435 -185Q310 -79 165 -12Q20 55 -44 55Q-76 55 -94 41Q-113 27 -116 13ZM374 -188Q275 -188 170 -164Q66 -140 -6 -99Q-79 -58 -80 -15Q-77 22 -24 22Q47 22 169 -36Q291 -94 402 -187Q392 -188 374 -188Z"/><path d="M635 -109Q587 -65 574 -65Q570 -65 570 -69Q570 -73 573 -76Q597 -89 629 -118Q624 -130 624 -144Q624 -178 659 -209Q694 -240 718 -240Q731 -240 731 -228Q731 -215 691 -167Q687 -162 682 -157Q677 -152 672 -146Q666 -139 663 -136Q668 -131 681 -118Q694 -106 702 -98Q724 -76 724 -43Q724 -10 683 14Q642 39 598 39Q553 39 553 12Q553 -14 594 -36Q635 -58 680 -66Q674 -74 658 -87Q641 -100 635 -109ZM687 -54Q653 -50 623 -36Q593 -21 593 -2Q593 18 620 18Q648 18 670 5Q691 -8 691 -24Q691 -40 687 -54ZM656 -144 682 -172Q708 -203 708 -210Q708 -216 702 -216Q685 -216 667 -200Q649 -183 649 -168Q649 -152 656 -144Z"/><path d="M787 -13Q796 -13 888 -92Q979 -172 995 -172Q1011 -172 1011 -158Q1011 -147 991 -124Q971 -101 952 -74Q932 -47 932 -26Q932 -15 948 -15Q965 -15 1007 -34Q1049 -54 1081 -74L1113 -94Q1114 -92 1114 -86Q1114 -80 1105 -76Q970 16 917 16Q891 16 891 -12Q891 -31 905 -58Q919 -85 933 -103L946 -121Q901 -87 853 -44Q805 -2 780 20Q755 41 745 41Q735 41 735 26Q735 12 782 -74Q829 -160 890 -260Q952 -359 1020 -440Q1087 -521 1122 -521Q1137 -521 1143 -507Q1146 -502 1146 -495Q1146 -426 939 -230Q900 -192 863 -160Q787 -32 787 -13ZM1113 -484Q1113 -494 1108 -494Q1088 -494 1024 -406Q960 -318 888 -201Q1113 -406 1113 -484Z"/><path d="M1274 -119Q1268 -119 1268 -126L1271 -133Q1289 -150 1289 -162Q1289 -177 1273 -177Q1238 -177 1178 -128Q1119 -80 1119 -42Q1119 -26 1140 -26Q1161 -26 1188 -44Q1216 -61 1236 -78Q1255 -96 1257 -96Q1267 -95 1267 -86Q1267 -82 1252 -60Q1236 -38 1236 -25Q1236 -15 1252 -15Q1269 -15 1311 -34Q1353 -54 1385 -74L1417 -94Q1418 -92 1418 -86Q1418 -80 1409 -76Q1274 16 1221 16Q1195 16 1195 -10Q1195 -21 1199 -33Q1192 -25 1158 -8Q1123 8 1096 8Q1069 8 1069 -17Q1069 -76 1151 -138Q1233 -199 1289 -199Q1322 -199 1322 -171Q1322 -155 1302 -137Q1282 -119 1274 -119Z"/><path d="M1388 -76Q1407 -87 1438 -111Q1514 -171 1519 -171Q1534 -171 1534 -158Q1534 -145 1518 -118Q1503 -91 1484 -62Q1464 -33 1461 -27Q1462 -26 1466 -26Q1469 -26 1505 -52Q1541 -79 1580 -108Q1619 -138 1626 -142Q1633 -147 1639 -147Q1651 -146 1651 -133Q1651 -128 1617 -82Q1583 -37 1583 -24Q1583 -15 1604 -15Q1626 -15 1668 -34Q1710 -54 1742 -74L1774 -94Q1775 -92 1775 -86Q1775 -80 1766 -76Q1631 16 1578 16Q1547 16 1547 -8Q1547 -31 1560 -52Q1574 -73 1584 -88Q1594 -102 1594 -103Q1548 -70 1485 -24Q1422 22 1414 22Q1408 22 1408 8Q1408 -6 1448 -65Q1487 -124 1487 -128Q1487 -132 1485 -132L1475 -127L1425 -87Q1420 -83 1406 -74Q1392 -65 1388 -65Q1385 -65 1385 -70Q1385 -74 1388 -76Z"/></svg></div><div class="who"><span class="lab"><b>Ishan</b>, who builds it</span></div></div>
 <div id="yours"><div class="pad"><span class="hint"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M2 2l11 11M13 2 2 13"/></svg>Sign here</span><canvas aria-label="Sign your name here with a mouse or finger, just for fun"></canvas></div><div class="who"><span class="lab"><b>You</b>, with the idea</span><a class="txt then" href="https://t.me/Ishan3015">Nice. Now send me the idea</a><button class="clear" type="button">Clear</button></div></div></div>
@@ -316,6 +324,7 @@ route(true);
   function tune(i){if(!loud||!ac)return;try{const t=ac.currentTime+.02,f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;f.connect(ac.destination);
     const m=ac.createOscillator(),mg=ac.createGain();m.type='sawtooth';m.frequency.setValueAtTime(55,t);m.frequency.exponentialRampToValueAtTime(130,t+.28);mg.gain.setValueAtTime(.035,t);mg.gain.exponentialRampToValueAtTime(.0005,t+.34);m.connect(mg).connect(f);m.start(t);m.stop(t+.35);
     tunes[i].forEach((hz,k)=>[[1,'triangle',.13],[2,'square',.018]].forEach(([x,w,v])=>{const o=ac.createOscillator(),g=ac.createGain(),a=t+.1+k*.085;o.type=w;o.frequency.value=hz*x;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+.008);g.gain.exponentialRampToValueAtTime(.0005,a+(k===3?.5:.16));o.connect(g).connect(f);o.start(a);o.stop(a+.55)}))}catch{}}
+  addEventListener('plugged',e=>{if(home.hidden||navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;if(e.detail){snd(760,.07,.7,150);setTimeout(()=>snd(2500,.025,.3),60)}else snd(1500,.04,.3)});
   let started=0,touched=0;const go=()=>{if(started||home.hidden)return;started=1;if(calm)setTimeout(()=>{if(!cur&&!busy)plug(carts[0])},650);else wake()};
   async function wake(){
     const id=++tid;scr.innerHTML='';await wait(240);if(id!==tid)return;led.classList.add('on');
@@ -393,7 +402,8 @@ route(true);
 }
 }
 // the two signatures at the bottom
-{const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mine=$('#mine'),deal=$('#deal'),s=mine.querySelector('svg');new IntersectionObserver(([e])=>{if(e.isIntersecting){deal.classList.remove('off');sign(s,1.35,420)}else if(!calm)deal.classList.add('off')},{threshold:.55}).observe(mine);
+{const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mine=$('#mine'),deal=$('#deal'),s=mine.querySelector('svg');const play=()=>{deal.classList.remove('off');sign(s,1.35,420)};let seen=false,hold;new IntersectionObserver(([e])=>{seen=e.isIntersecting;clearTimeout(hold);if(seen){if(deal.dataset.wire==='wait')hold=setTimeout(play,4000);else play()}else if(!calm)deal.classList.add('off')},{threshold:.55}).observe(mine);
+ addEventListener('plugged',e=>{if(e.detail&&seen&&deal.classList.contains('off')){clearTimeout(hold);play()}});
  const box=$('#yours'),cv=box.querySelector('canvas'),g=cv.getContext('2d');let ink=[],cur=null,W=0;
  const seg=(st,i)=>{const a=st[Math.max(0,i-2)],b=st[i-1],c=st[i];if(!b)return;const x0=(a[0]+b[0])/2,y0=(a[1]+b[1])/2,x1=(b[0]+c[0])/2,y1=(b[1]+c[1])/2;let px=x0,py=y0;for(let k=1;k<=8;k++){const t=k/8,u=1-t,x=u*u*x0+2*u*t*b[0]+t*t*x1,y=u*u*y0+2*u*t*b[1]+t*t*y1;g.lineWidth=b[2]*u+c[2]*t;g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke();px=x;py=y}};
  const dot=p=>{g.beginPath();g.arc(p[0],p[1],p[2]*.6,0,7);g.fill()};
@@ -407,5 +417,93 @@ route(true);
  cv.addEventListener('pointermove',e=>{if(!cur||e.pointerId!=cur.id)return;const L=e.getCoalescedEvents?.()||[];for(const q of L.length?L:[e]){const[x,y]=at(q),p=cur[cur.length-1],d=Math.hypot(x-p[0],y-p[1]);if(d<1.5)continue;const v=d/Math.max(1,q.timeStamp-cur.t);scratch(v);cur.t=q.timeStamp;cur.push([x,y,p[2]*.7+.3*Math.max(1.5,4.6-v*1.7)]);seg(cur,cur.length-1)}});
  const up=()=>{if(!cur)return;cur=null;clearTimeout(late);late=setTimeout(()=>box.classList.add('done'),650)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  box.querySelector('.clear').onclick=()=>{ink=[];g.clearRect(0,0,cv.width,cv.height);clearTimeout(late);box.classList.remove('inked','done')}}
+
+/* The cable: it comes out of the machine, follows the scroll down the sides of the page and behind the projects, and plugs into the last card.
+   Only on screens with room beside the projects. */
+{
+  const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg',home=$('#home'),deal=$('#deal'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+  const svg=el('svg',{id:'wire','aria-hidden':'true'}),jack=document.createElement('div');jack.id='jack';jack.setAttribute('aria-hidden','true');
+  const shape='<path d="M-7.500-14h15L9 0H-9z"/><path d="M-13 4a4 4 0 0 1 4-4H9a4 4 0 0 1 4 4v46h-26z"/><path d="M-11.500 50h23v9h-23zM-6.500 59h13v32q-2 2.500-.7 5.500T4 102q-2 3-4 3t-4-3q-2.600-3-1.800-5.500T-6.500 91z"/>';
+  jack.innerHTML=`<svg class="shade" viewBox="-20 -20 40 130">${shape}</svg><svg viewBox="-20 -20 40 130"><defs><linearGradient id="jb"><stop stop-color="#000"/><stop offset=".14" stop-color="#2c2c31"/><stop offset=".3" stop-color="#8b8b95"/><stop offset=".4" stop-color="#3a3a41"/><stop offset=".75" stop-color="#121214"/><stop offset=".92" stop-color="#2a2a2e"/><stop offset="1"/></linearGradient><linearGradient id="jm"><stop stop-color="#5f5f64"/><stop offset=".16" stop-color="#e9e9ec"/><stop offset=".3" stop-color="#fff"/><stop offset=".46" stop-color="#a5a5ac"/><stop offset=".7" stop-color="#d9d9de"/><stop offset=".86" stop-color="#8a8a90"/><stop offset="1" stop-color="#58585d"/></linearGradient></defs>
+  <path d="M-7.500-14h15L9 0H-9z" fill="url(#jb)"/><path d="M-13 4a4 4 0 0 1 4-4H9a4 4 0 0 1 4 4v46h-26z" fill="url(#jb)"/><path d="M-13 9h26v1.800h-26zM-13 14h26v1.800h-26zM-13 19h26v1.800h-26z" fill="#000a"/><rect x="-11.500" y="50" width="23" height="9" rx="1.500" fill="url(#jm)"/><path d="M-6.500 59h13v32q-2 2.500-.7 5.500T4 102q-2 3-4 3t-4-3q-2.600-3-1.800-5.500T-6.500 91z" fill="url(#jm)"/><path d="M-6.500 76h13v2h-13zM-6.500 86h13v2h-13z" fill="#111"/></svg>`;
+  home.prepend(svg,jack);
+
+  const IN=52;                       // how far the plug goes into the card
+  let parts=[],T=0,N=0,PL,PX,PY,PS,min=0,pos=0,state=0,t0=0,key='',raf=0,last=0,ready=calm;
+
+  // A smooth curve through points, as Bezier pieces
+  function curve(p){
+    const o=[],D=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+    for(let i=0;i<p.length-1;i++){const a=p[i-1],b=p[i],c=p[i+1],e=p[i+2],d=D(b,c),d0=a?D(a,b):d,d2=e?D(c,e):d;
+      const tan=(x,y,z,u,v)=>[0,1].map(j=>((y[j]-x[j])/u*v+(z[j]-y[j])/v*u)/(u+v)),line=[0,1].map(j=>(c[j]-b[j])/d),m=a?tan(a,b,c,d0,d):line,n=e?tan(b,c,e,d,d2):line;
+      o.push([b[0],b[1],b[0]+m[0]*d/3,b[1]+m[1]*d/3,c[0]-n[0]*d/3,c[1]-n[1]*d/3,c[0],c[1]])}
+    return o;
+  }
+  // An open loop that crosses itself, the way a real cable makes one
+  function loop(x,y,R,side,n=16){
+    const tot=Math.PI*5/3,len=R*tot*1.24,K=320,e=.24,k=t=>t<e?.5-.5*Math.cos(Math.PI*t/e):t>1-e?.5-.5*Math.cos(Math.PI*(1-t)/e):1,p=[];let sum=0,X=x,Y=y,a=Math.PI/2+side*Math.PI/6;
+    for(let i=0;i<K;i++)sum+=k((i+.5)/K);
+    for(let i=0;i<=K;i++){if(i%(K/n)===0)p.push([X,Y]);a+=side*tot*k((i+.5)/K)/sum;X+=Math.cos(a)*len/K;Y+=Math.sin(a)*len/K}
+    return p;
+  }
+  const arc=(x,y,r,a,b,n=5)=>Array.from({length:n},(_,i)=>{const t=(a+(b-a)*i/(n-1))*Math.PI/180;return[x+Math.cos(t)*r,y+Math.sin(t)*r]});
+
+  // Where it goes, worked out from where the boxes really are
+  function route(){
+    const H=home.getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{l:r.left-H.left,t:r.top-H.top,r:r.right-H.left,b:r.bottom-H.top,w:r.width}};
+    const c=[...document.querySelectorAll('.tile .shot')].map(box),con=box($('.con.back')),d=box(deal),L=c[0].l,R=c[0].r,room=Math.min(L,H.width-R);if(room<64||c[1].l===c[2].l)return null;
+    const u=con.w/12.5,y0=con.t+6.2*u,ml=Math.min(L,210),mr=Math.min(H.width-R,210),l=t=>L-ml*t,r=t=>R+mr*t,big=room>=128,mid=(L+R)/2,bl=con.l+1.25*u,x1=Math.min(bl-56,l(.3)),p=[],cut=[],add=(...q)=>p.push(...q);
+    add([bl+170,y0-.5*u],[bl+90,y0-.42*u],[bl+8,y0-.2*u]);const start=p.length-1;add([x1+34,y0+.02*u],[x1,y0+50],[Math.min(x1,l(.5)),y0+1.9*u],[l(.5),c[0].t+110]);
+    if(big){add([l(.24),c[0].t+225]);const q=loop(l(.3),c[0].t+300,40,1);add(...q.slice(0,9));cut.push(p.length-1);add(...q.slice(9),[l(.22),q.at(-1)[1]+70],[l(.4),c[0].b-70])}else add([l(.4),c[0].t+260],[l(.6),c[0].t+430],[l(.42),c[0].b-50]);
+    add([l(.6),c[1].t+30],[l(.42),c[1].t+180],[L+70,c[1].t+280],[mid,c[1].t+325],[R-70,c[1].t+345],[r(.4),c[1].t+420],[r(.58),c[1].b-20]);
+    if(big){add([r(.34),c[3].t+50]);const q=loop(r(.3),c[3].t+130,40,-1);add(...q.slice(0,9));cut.push(p.length-1);add(...q.slice(9),[r(.22),q.at(-1)[1]+70],[r(.42),c[3].b-60])}else add([r(.42),c[3].t+120],[r(.6),c[3].t+320],[r(.44),c[3].b-60]);
+    add([r(.62),c[5].t+60],[r(.36),c[5].t+220],[R-90,c[5].t+310],[L+90,c[5].t+390],[l(.4),c[5].t+460],[l(.62),c[5].b-20]);
+    if(big)add([L-112,c[5].b+160],[L-104,d.t-120],...arc(L-60,d.t-16,44,180,0),...arc(L+42,d.t-128,54,180,360));else add([l(.54),d.t-420],[l(.4),d.t-300],[L+14,d.t-222],[L+72,d.t-186],[L+96,d.t-128]);
+    add([L+96,d.t-100],[L+96,d.t-67]);const m=box($('#mine'));return{p,cut,start,W:H.width,H:H.height,top:H.top+scrollY,exit:y0,deal:d.t,sign:(m.t*.45+m.b*.55)-d.t};
+  }
+
+  function build(){
+    if(home.hidden||!home.clientWidth)return;
+    const k=[home.clientWidth,home.scrollHeight,innerHeight].join();if(k===key)return need();key=k;
+    const w=route();svg.replaceChildren();parts=[];T=0;document.documentElement.classList.toggle('wired',!!w);if(!w){delete deal.dataset.wire;return}
+    svg.setAttribute('width',w.W);svg.setAttribute('height',w.H);
+    // measure it
+    const Q=curve(w.p),len=[],pl=[0],px=[Q[0][0]],py=[Q[0][1]];
+    Q.forEach((q,i)=>{const a=T;for(let s=1;s<=28;s++){const t=s/28,v=1-t,f=j=>v*v*v*q[j]+3*v*v*t*q[j+2]+3*v*t*t*q[j+4]+t*t*t*q[j+6],x=f(0),y=f(1);T+=Math.hypot(x-px.at(-1),y-py.at(-1));pl.push(T);px.push(x);py.push(y)}len.push(T-a);if(i===w.start-1)min=T});
+    PL=pl;PX=px;PY=py;N=pl.length;
+    // which scroll position lets it reach each point; the plug goes in shortly before the signature comes on screen
+    const vh=innerHeight,rest=Math.max(250,Math.min(vh*.74,vh-w.sign+95)),end=Math.min(document.documentElement.scrollHeight-vh-40,w.top+w.deal-rest),mix=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));PS=[];let s=0;
+    for(let i=0;i<N;i++){if(PL[i]<=min){PS.push(-1);continue}const f=mix(mix(.95,.68,(PY[i]-w.exit)/700),Math.min(.68,rest/vh),(PY[i]-w.deal+900)/900);s=Math.max(s+.19*(PL[i]-PL[i-1]),w.top+PY[i]-f*vh);PS.push(Math.min(s,end-.1*(T-PL[i])))}
+    // draw it in short parts, so only the part that is moving has to be painted again
+    const low=el('g',{fill:'none',stroke:'#0a1020',transform:'translate(6 10)'},svg),top=el('g',{fill:'none'},svg);let i=0,at=0;
+    while(i<Q.length){let j=i,n=0;do n+=len[j++];while(j<Q.length&&n<460&&!w.cut.includes(j));
+      const from=Math.max(0,i-1),pre=i?len[i-1]:0,d=`M${Q[from][0].toFixed(2)} ${Q[from][1].toFixed(2)}`+Q.slice(from,j).map(q=>'C'+q.slice(2).map(v=>v.toFixed(2)).join(' ')).join(''),a={d,pathLength:(pre+n).toFixed(2)},g=el('g',{},low),h=el('g',{},top);
+      for(const[w,o]of[[34,.012],[30,.016],[26,.02],[22,.026],[18,.034],[14,.048]])el('path',{...a,'stroke-width':w,'stroke-opacity':o},g);
+      // (each lighter layer starts a little earlier than the one under it, which hides the place where two parts meet)
+      for(const[w,c,x,y,o]of[[15,'#050506',0,0,0],[12.6,'#17171a',-.3,-.4,1],[9.6,'#26262a',-.8,-1,2.2],[6.6,'#38383e',-1.5,-1.8,3.4],[4,'#55555e',-2.1,-2.6,4.6],[1.7,'#a9a9b4',-2.7,-3.3,5.8]])el('path',{...a,'stroke-width':w,stroke:c,transform:`translate(${x} ${y})`,'stroke-dashoffset':o},h);
+      parts.push({g,h,at,n,pre,v:-1,s:-1});at+=n;i=j}
+    if(state===2)pos=T;else{pos=calm?T:Math.min(pos,T-IN);deal.dataset.wire='wait'}
+    if(calm&&state!==2){state=2;plugged(true)}show();need();
+  }
+
+  const find=(A,v)=>{let a=0,b=N-1;while(a<b){const m=(a+b+1)>>1;A[m]<=v?a=m:b=m-1}return a};
+  function show(){
+    const set=(g,a,b)=>{g.style.display=b?'':'none';if(b)g.setAttribute('stroke-dasharray',`0 ${a.toFixed(2)} ${b.toFixed(2)} 99999`)},cap=(p,v)=>Math.max(0,Math.min(p.n,v-p.at));
+    for(const p of parts){const v=cap(p,pos),s=cap(p,pos+12),o=Math.min(1.5,p.pre);if(v!==p.v)set(p.h,p.pre-o,(p.v=v)&&v+o);if(s!==p.s)set(p.g,p.pre-o*.4,(p.s=s)&&s+o*.4)}
+    const i=Math.min(N-2,find(PL,pos)),t=(pos-PL[i])/(PL[i+1]-PL[i]||1),x=PX[i]+(PX[i+1]-PX[i])*t,y=PY[i]+(PY[i+1]-PY[i])*t,j=Math.min(N-1,i+5),k=Math.max(0,i-4);
+    jack.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;jack.style.setProperty('--r',(Math.atan2(PY[j]-PY[k],PX[j]-PX[k])*180/Math.PI-90).toFixed(2)+'deg');
+  }
+  function plugged(on){deal.dataset.wire=on?'in':'wait';deal.classList.toggle('live',on);dispatchEvent(new CustomEvent('plugged',{detail:on}));if(on&&!calm)for(const e of[deal,jack])e.animate([{translate:'0 0'},{translate:'0 2.500px'},{translate:'0 0'}],{duration:190,easing:'ease-out'})}
+  function frame(n){
+    raf=0;if(home.hidden||!T)return;const dt=Math.min(50,n-last||16);last=n;const free=T-IN,far=ready?PL[find(PS,scrollY)]:0;let busy=false;
+    if(state===0){const to=Math.min(far,free);pos+=(to-pos)*(1-Math.exp(-dt/130));if(Math.abs(to-pos)<.5)pos=to;busy=pos!==to;if(far>=free&&free-pos<2){state=1;t0=n+110}}
+    if(state===1){const k=Math.max(0,Math.min(1,(n-t0)/150));pos=free+IN*k*k;busy=true;if(k===1){state=2;busy=false;plugged(true)}}
+    if(state===2&&!calm&&far<free-30){state=0;busy=true;plugged(false)}
+    show();if(busy)need();
+  }
+  const need=()=>{raf||(raf=requestAnimationFrame(frame))},go=()=>{if(!ready){ready=true;need()}};
+  addEventListener('scroll',()=>{if(scrollY>6)ready=true;need()},{passive:true});addEventListener('resize',build);new ResizeObserver(build).observe(home);build();setTimeout(go,2500);
+}
 </script>
 </body></html>
