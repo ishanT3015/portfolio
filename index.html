@@ -94,6 +94,15 @@ header nav{display:flex;gap:24px}header nav a{color:var(--grey);transition:color
 </style>
 <section class="wrap" id="work"><div class="grid" id="grid"></div></section>
 
+<style>
+.many{padding-top:clamp(96px,13vw,190px);text-align:center;overflow-x:clip}
+.many h2{font-size:clamp(44px,13.2vw,154px);line-height:1.02;letter-spacing:-.055em;font-weight:300;white-space:nowrap;cursor:default;user-select:none;-webkit-user-select:none}
+.many h2 span{display:inline-block;font-variation-settings:"wght" var(--w,300);color:color-mix(in srgb,#000 var(--k,60%),#c9c9cd);padding-inline:.012em;margin-inline:-.012em}
+.many p{margin-top:clamp(14px,1.8vw,24px);font-size:clamp(16px,1.35vw,18px);color:var(--grey);text-wrap:balance}
+.many+.end{padding-top:clamp(96px,13vw,180px)}
+</style>
+<section class="wrap many"><h2 id="many" aria-label="and many more">and many more</h2><p>Other sites, apps and games I've built. Ask and I'll show you.</p></section>
+
 <style>.end{padding-block:clamp(88px,14vw,176px) 28px}.end .say{max-width:17em}.reach{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:28px}footer{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(88px,14vw,176px);color:var(--grey)}</style>
 <section class="wrap end" id="contact"><h2 class="say">Have something to build? <span>Send me the idea in a line or two.</span></h2><div class="reach"><a class="btn" href="https://t.me/Ishan3015">Message me on Telegram</a><a class="txt" href="mailto:ishandabhi631@gmail.com?subject=Project%20idea">ishandabhi631@gmail.com</a><a class="txt" href="https://github.com/ishanT3015">GitHub</a></div><footer><span>Ishan</span><span>2026</span></footer></section>
 </main>
@@ -192,6 +201,26 @@ function route(first){
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open)location.hash='work'});
 route(true);
+
+/* "and many more": a slow wave of weight, pulled towards the pointer */
+{
+  const h=$('#many'),L=[...h.textContent].map(c=>{const s=document.createElement('span');s.ariaHidden=true;s.textContent=c===' '?'\u00a0':c;return s});h.replaceChildren(...L);
+  const v=L.map(()=>300);let on=false,mx=null,raf=0,near=0;
+  const put=(i,w)=>{L[i].style.setProperty('--w',w.toFixed(0));L[i].style.setProperty('--k',Math.max(18,Math.min(100,(w-120)/5.2)).toFixed(0)+'%')};
+  function step(t){
+    raf=0;const n=L.length,box=h.getBoundingClientRect();near+=((mx===null?0:1)-near)*.09;
+    for(let i=0;i<n;i++){
+      const wave=Math.pow(.5+.5*Math.cos((i/n-(t/4200)%1)*Math.PI*2),2.2),x=(i+.5)/n,p=mx===null?0:Math.exp(-Math.pow((x-(mx-box.left)/box.width)*5.2,2));
+      const to=160+640*(wave*(1-near)+p*near);v[i]+=(to-v[i])*.13;put(i,v[i]);
+    }
+    if(on)raf=requestAnimationFrame(step);
+  }
+  if(calm)L.forEach((_,i)=>put(i,240+440*i/(L.length-1)));
+  else{
+    new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(step)}).observe(h);
+    h.addEventListener('pointermove',e=>mx=e.clientX);for(const e of['pointerleave','pointerup','pointercancel'])h.addEventListener(e,()=>mx=null);
+  }
+}
 
 /* The console: each project is a cartridge. Positions are in console units (the machine is 10 wide). */
 {
