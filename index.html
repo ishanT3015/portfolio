@@ -138,7 +138,7 @@ const P=[
  go:[['Open Velune','https://velune-bay.vercel.app/'],['View code','https://github.com/ishanT3015/velune']],
  more:[shot('#e4e1da',ph('velune-flow*',39,7.5,22,'Typing an idea and watching the video being made',[28,13,44]),'big')]},
 {id:'naam-jap',name:'Naam Jap',type:'Android app',b:'#e8e7f0',
- art:ph('naam-count*',28,13,44,'Counter with a 3D wooden mala'),
+ art:full('naam-card*','Naam Jap in use: starting reminders, a naam popping up, counting on the mala and the history'),
  top:ph('naam-home',12,21,22,'Home screen',[-22,25,38])+ph('naam-count*',38,9,24,'Counting on a 3D wooden mala',[28,13,44])+ph('naam-hist',66,21,22,'History and streaks',[84,25,38]),
  line:'A mantra chanting app with 1,000+ downloads.',text:'It speaks your chosen naam through the day, over whatever app is open, and gives you a 3D mala to count on. Built and launched as part of a team.',by:'JavaScript, WebGL, Java, Capacitor',
  go:[['Get it on Google Play','https://play.google.com/store/apps/details?id=com.naamjaap.app'],['View code','https://github.com/ishanT3015/naam-jap-reminder']],
@@ -149,7 +149,7 @@ const P=[
  go:[['View code','https://github.com/ishanT3015/Worldview']],
  more:[shot('#050507',full('globe-nvg','Night vision view')),shot('#050507',full('globe-flir','Heat camera view'))]},
 {id:'after-the-rain',name:'After the Rain',type:'Browser game',wide:1,b:'#20303c',
- art:full('rain','A Japanese street after rain, with a shop and a fox'),
+ art:full('rain-card*','Walking down a Japanese street after rain and out to the beach'),
  line:'A Japanese seaside town you can walk through.',text:'It runs in the browser with nothing to install. Climb to the shrine, watch the train come in or follow the pier out to sea. Best on a computer, and it takes a little while to load.',by:'Three.js, WebGL',
  go:[['Play in the browser','https://after-the-rain-delta.vercel.app/'],['View code','https://github.com/ishanT3015/after-the-rain']],
  more:[shot('#5b8fc4',full('rain-sea','The beach and pier'),'big')]}];
@@ -205,7 +205,7 @@ route(true);
     ['velune','velune','#bfb2ee','#231a45',phn('velune-flow*',17,9,28)+phn('velune-library',54,20,28)],
     ['naam-jap','naam','#5d3219','#fff',phn('naam-home',7,26,25)+phn('naam-count*',35,9,30)+phn('naam-hist',68,26,25)],
     ['worldview','world','#101a45','#fff',slides(['world','globe-nvg','globe-flir'])],
-    ['after-the-rain','rain','#2f6468','#fff',slides(['rain','rain-sea'])]];
+    ['after-the-rain','rain','#2f6468','#fff',vid('rain-card')]];
   const bgs={velune:'#e4e1da',naam:'#e8e7f0'};
   let cur=null,busy=false,next=null,loud=true,ac,turn=0,tid=0;
   const carts=C.map((c,i)=>{const b=document.createElement('button'),p=P.find(p=>p.id===c[0]);b.className='cart';b.setAttribute('aria-label','Play '+p.name.replace('&amp;','and'));b.innerHTML=`<div class="lift"><img src="${K+c[1]}.webp?5" alt=""></div><i class="hit"></i>`;st.append(b);return{i,b,p,key:c[1],col:c[2],ink:c[3],art:c[4],x:0,y:0,k:1}});
