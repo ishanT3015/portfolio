@@ -82,7 +82,7 @@ header nav{display:flex;gap:24px}header nav a{color:var(--grey);transition:color
 .tile{display:block;text-decoration:none}.tile p{display:flex;justify-content:space-between;gap:16px;padding-top:13px;font-weight:500}.tile p span{color:var(--grey);font-weight:400}
 .shot{position:relative;overflow:hidden;border-radius:clamp(14px,1.8vw,22px);aspect-ratio:1/.94;background:var(--b,#f4f4f4);container-type:inline-size;isolation:isolate}
 .wide .shot,.page .shot.top{aspect-ratio:2/1.1}
-.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.full img,.full video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .win,.ph{position:absolute;transition:translate .7s var(--ease)}
 .win{left:var(--x);top:var(--y);width:var(--w);border-radius:clamp(7px,1.1cqw,13px);overflow:hidden;background:#fff;box-shadow:0 0 0 1px #0000000f,0 2px 5px #0000000a,0 30px 60px -16px #0000002e}
 .win::before{content:"";display:block;height:clamp(16px,2.9cqw,32px);background:radial-gradient(circle closest-side,#d9d9d9 92%,#0000) 0 50%/clamp(5px,.9cqw,10px) clamp(5px,.9cqw,10px) no-repeat,radial-gradient(circle closest-side,#d9d9d9 92%,#0000) clamp(8px,1.5cqw,17px) 50%/clamp(5px,.9cqw,10px) clamp(5px,.9cqw,10px) no-repeat,radial-gradient(circle closest-side,#d9d9d9 92%,#0000) clamp(16px,3cqw,34px) 50%/clamp(5px,.9cqw,10px) clamp(5px,.9cqw,10px) no-repeat;background-origin:content-box;padding-left:clamp(8px,1.3cqw,15px);border-bottom:1px solid #0000000d}
@@ -118,7 +118,7 @@ const pic=(f,a)=>f.endsWith('*')?`<video muted loop playsinline preload="none" p
 const at=(x,y,w,m=[])=>`--x:${x}%;--y:${y}%;--w:${w}%`+(m.length?`;--mx:${m[0]}%;--my:${m[1]}%;--mw:${m[2]}%`:'');
 const win=(f,x,y,w,a='',m)=>`<div class="win" style="${at(x,y,w,m)}">${pic(f,a)}</div>`;
 const ph=(f,x,y,w,a='',m)=>`<div class="ph" style="${at(x,y,w,m)}">${pic(f,a)}</div>`;
-const full=(f,a='')=>`<div class="full"><img src="media/${f}.webp?2" alt="${a}"></div>`;
+const full=(f,a='')=>`<div class="full">${pic(f,a)}</div>`;
 const shot=(b,art,c='')=>`<figure class="shot ${c}" style="--b:${b}">${art}</figure>`;
 const P=[
 {id:'sesame-jaggery',name:'Sesame &amp; Jaggery',type:'Website',wide:1,b:'#e9e9eb',
@@ -132,7 +132,7 @@ const P=[
  line:'One dashboard for every social account a team runs.',text:'It cuts long talks into short clips with subtitles, sends them for approval on a phone and schedules the posts. This is a demo build with placeholder brands.',by:'Python, FastAPI, FFmpeg',go:[],
  more:[shot('#e6f0fb',win('hub-cal',10,7.6,80,'Posting calendar',[8,12,132]),'big')]},
 {id:'velune',name:'Velune',type:'Web app',b:'#e4e1da',
- art:ph('velune-library',23,16,54,'A library of videos made from typed ideas'),
+ art:full('velune-card*','Velune in use: typing an idea, watching it load, then the finished videos'),
  top:ph('velune-type',8,20,22,'Typing an idea',[-22,25,38])+ph('velune-library',33.5,12,33,'A library of videos made from typed ideas',[23,16,54])+ph('velune-make',70,20,22,'A video being made',[84,25,38]),
  line:'Type an idea, get a video.',text:'A text-to-video site designed for phones first. You write a line, pick a length and get back a video with sound. Everything you make stays in your library.',by:'Next.js, React, MiniMax H3',
  go:[['Open Velune','https://velune-bay.vercel.app/'],['View code','https://github.com/ishanT3015/velune']],
