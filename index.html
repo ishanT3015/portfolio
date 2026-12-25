@@ -51,6 +51,11 @@ Promise.all(m.map((p,i)=>{l[i].setAttribute('mask','url(#'+p.parentNode.id+')');
 <nav class="seg" aria-label="Page"><a href="#top">Showcase</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="https://t.me/Ishan3015">Message me</a></div></header>
 
+<style>
+/* light behind the boxes: only on wide screens, where the page has empty sides */
+.lit #home{position:relative}.lit .hero{position:relative;z-index:2}.lit #work,.lit .many,.lit .end{position:relative;z-index:1}#light{position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+.lit .tile[data-p=sesame-jaggery] .shot{--b:#dcdde1!important}
+</style>
 <main id="home" style="overflow-x:clip">
 <style>
 .hero h1{max-width:19em;margin:clamp(10px,2.4svh,30px) auto 0;text-align:center;font-size:clamp(26px,min(3.2vw,5.2svh),44px);line-height:1.12}
@@ -407,5 +412,41 @@ route(true);
  cv.addEventListener('pointermove',e=>{if(!cur||e.pointerId!=cur.id)return;const L=e.getCoalescedEvents?.()||[];for(const q of L.length?L:[e]){const[x,y]=at(q),p=cur[cur.length-1],d=Math.hypot(x-p[0],y-p[1]);if(d<1.5)continue;const v=d/Math.max(1,q.timeStamp-cur.t);scratch(v);cur.t=q.timeStamp;cur.push([x,y,p[2]*.7+.3*Math.max(1.5,4.6-v*1.7)]);seg(cur,cur.length-1)}});
  const up=()=>{if(!cur)return;cur=null;clearTimeout(late);late=setTimeout(()=>box.classList.add('done'),650)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  box.querySelector('.clear').onclick=()=>{ink=[];g.clearRect(0,0,cv.width,cv.height);clearTimeout(late);box.classList.remove('inked','done')}}
+
+/* Light behind the boxes: the sides of the page are in soft shade, light escapes through the gaps between the projects and swings as you scroll.
+   For now it only shows with ?light in the address. */
+if(/[?&]light\b/.test(location.search)&&matchMedia('(min-width:1000px)').matches)try{
+  const home=document.querySelector('#home'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});cv.id='light';cv.setAttribute('aria-hidden','true');if(!gl)throw 0;
+  const FS=`precision highp float;uniform vec2 O;uniform float H,D,X0,X1;uniform vec2 S[6];uniform vec3 A[4];uniform vec4 Q;
+  float cov(float y,float h){float c=0.;for(int i=0;i<6;i++){vec2 s=S[i];if(s.y>s.x){float a=clamp((s.y-y)/h*.5+.5,0.,1.),b=clamp((s.x-y)/h*.5+.5,0.,1.);c+=a*a*(3.-2.*a)-b*b*(3.-2.*b);}}return clamp(c,0.,1.);}
+  float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){
+    vec2 p=O+vec2(gl_FragCoord.x,H-gl_FragCoord.y)/D;float side=p.x<X0?0.:p.x>X1?1.:-1.,L=1.,sh=0.;
+    if(side>=0.){float w=side<.5?X0:X1,g=abs(w-p.x);L=0.;
+      for(int i=0;i<4;i++){vec3 a=A[i];float lx=side<.5?X0+a.x:X1-a.x,k=g/(g+a.x),y=mix(p.y,a.y,k);float v=1.-cov(y,Q.x*k+.7);
+        float d=length(vec2(g+a.x,p.y-a.y));L+=a.z*v*(1.-Q.w*smoothstep(300.,1500.,d));}
+      sh=cov(p.y,18.)*exp(-g/26.)*(1.-L);}
+    vec3 lit=vec3(1.),dim=vec3(Q.y,Q.y+.003,Q.y+.012);
+    vec3 c=mix(dim,lit,pow(clamp(L,0.,1.),.74))-sh*Q.z;
+    gl_FragColor=vec4(c+(hash(gl_FragCoord.xy)-.5)*2.4/255.,1.);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0;gl.useProgram(pr);home.prepend(cv);document.documentElement.classList.add('lit');cv.addEventListener('webglcontextlost',()=>{cv.remove();document.documentElement.classList.remove('lit')});
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);
+  const u=n=>gl.getUniformLocation(pr,n),U={O:u('O'),H:u('H'),D:u('D'),X0:u('X0'),X1:u('X1'),S:u('S'),A:u('A'),Q:u('Q')};
+  const PAD=220;let W=0,T=0,h=0,dpr=1,seg=[],raf=0,ly=null,mx=0,my=0,sx=0,sy=0,last=0;
+  const K={lights:[[135,-.3,.44],[200,1.2,.34],[430,.44,.22]],rho:46,dim:.892,ao:.055,fall:.55};
+  function measure(){if(home.hidden||!home.clientWidth)return;const r=home.getBoundingClientRect(),b=e=>{const q=e.getBoundingClientRect();return[q.left-r.left,q.top-r.top,q.right-r.left,q.bottom-r.top]};W=r.width;h=innerHeight+2*PAD;T=r.height;dpr=Math.min(1.5,devicePixelRatio||1);
+    const s=[...document.querySelectorAll('.tile .shot'),document.querySelector('#deal')].map(b);seg=[s[0],s[1],s[3],s[5],s[6]];K.x0=s[0][0];K.x1=s[0][2];
+    cv.width=Math.round(W*dpr);cv.height=Math.round(h*dpr);cv.style.width=W+'px';cv.style.height=h+'px';gl.viewport(0,0,cv.width,cv.height);
+    gl.uniform1f(U.H,cv.height);gl.uniform1f(U.D,dpr);gl.uniform1f(U.X0,K.x0);gl.uniform1f(U.X1,K.x1);const a=[];for(let i=0;i<6;i++)a.push(seg[i]?seg[i][1]+7:0,seg[i]?seg[i][3]-7:-1);gl.uniform2fv(U.S,a);need()}
+  function draw(n){raf=0;if(home.hidden)return;const dt=Math.min(50,n-last||16);last=n;const top=-home.getBoundingClientRect().top,want=top;if(ly===null)ly=want;
+    ly+=(want-ly)*(calm?1:1-Math.exp(-dt/150));const lim=innerHeight*.5;ly=Math.max(want-lim,Math.min(want+lim,ly));sx+=(mx-sx)*(1-Math.exp(-dt/220));sy+=(my-sy)*(1-Math.exp(-dt/220));
+    const y0=Math.max(0,Math.min(T-h,top-PAD));cv.style.transform=`translateY(${y0}px)`;gl.uniform2f(U.O,0,y0);
+    const a=[];for(let i=0;i<4;i++){const l=K.lights[i];l?a.push(l[0]+sx*30,ly+l[1]*innerHeight+sy*90,l[2]):a.push(100,0,0)}gl.uniform3fv(U.A,a);gl.uniform4f(U.Q,K.rho,K.dim,K.ao,K.fall);gl.disable(gl.SCISSOR_TEST);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.SCISSOR_TEST);for(const[x,w]of[[0,K.x0],[K.x1,W-K.x1]]){gl.scissor(Math.floor(x*dpr),0,Math.ceil(w*dpr)+1,cv.height);gl.drawArrays(gl.TRIANGLES,0,3)}
+    if(Math.abs(want-ly)>.3||Math.abs(mx-sx)+Math.abs(my-sy)>.004)need()}
+  const need=()=>{raf||(raf=requestAnimationFrame(draw))};K.need=need;
+  addEventListener('scroll',need,{passive:true});addEventListener('pointermove',e=>{if(calm||e.pointerType!=='mouse')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;need()},{passive:true});
+  new ResizeObserver(measure).observe(home);addEventListener('resize',measure);measure();
+}catch{}
 </script>
 </body></html>
